@@ -24,7 +24,7 @@ export function GiftCardArt({
         color: d.text,
         borderColor: `${d.accent}66`,
         background: `linear-gradient(135deg, ${d.from} 0%, ${d.to} 100%)`,
-        boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
+        boxShadow: 'var(--shadow-card)',
       }}
     >
       <div className="pointer-events-none absolute -right-12 -top-12 size-52 rounded-full" style={{ background: `radial-gradient(closest-side, ${d.accent}55, transparent)` }} />
@@ -42,11 +42,11 @@ export function GiftCardArt({
       {message?.trim() ? <p className="relative mt-3 line-clamp-3 text-sm italic opacity-90">{message.trim()}</p> : null}
       <div className="absolute bottom-5 left-5 right-5 flex justify-between gap-4 text-xs sm:bottom-6 sm:left-6 sm:right-6">
         <div className="min-w-0">
-          <div className="text-[10px] font-semibold uppercase tracking-wider opacity-70">To</div>
+          <div className="text-xs font-medium opacity-70">To</div>
           <div className="truncate text-sm font-semibold">{to?.trim() || 'Someone special'}</div>
         </div>
         <div className="min-w-0 text-right">
-          <div className="text-[10px] font-semibold uppercase tracking-wider opacity-70">From</div>
+          <div className="text-xs font-medium opacity-70">From</div>
           <div className="truncate text-sm font-semibold">{from?.trim() || 'A friend'}</div>
         </div>
       </div>

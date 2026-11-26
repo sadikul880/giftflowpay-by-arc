@@ -52,11 +52,10 @@ const FAQ = [
   { q: 'Can it pay people for finishing a task?', a: 'A smart contract cannot see real-world actions such as finishing a course or merging a pull request. Campaigns pay the allocations you commit to. Rewards tied to tasks would need an approver, a multisig or a signed attestation, which are planned, not built.' },
 ]
 
-function Section({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro?: string; children: React.ReactNode }) {
+function Section({ title, intro, children }: { title: string; intro?: string; children: React.ReactNode }) {
   return (
     <section className="space-y-8">
       <Reveal className="max-w-2xl space-y-3">
-        <p className="label" style={{ color: 'var(--green)' }}>{eyebrow}</p>
         <h2 className="display text-3xl leading-tight sm:text-4xl">{title}</h2>
         {intro ? <p className="text-base" style={{ color: 'var(--muted)' }}>{intro}</p> : null}
       </Reveal>
@@ -80,7 +79,7 @@ function TiltFrame({ src, alt, className = '' }: { src: string; alt: string; cla
   }
   return (
     <div className={`transition-transform duration-300 ease-out will-change-transform ${className}`} onPointerMove={onMove} onPointerLeave={onLeave}>
-      <div className="overflow-hidden rounded-2xl border" style={{ borderColor: 'var(--border-strong)', boxShadow: '0 30px 80px rgba(0,0,0,0.55), 0 0 60px rgba(52,240,138,0.08)' }}>
+      <div className="overflow-hidden rounded-2xl border" style={{ borderColor: 'var(--border-strong)', boxShadow: 'var(--shadow-card)' }}>
         <img src={src} alt={alt} width={1400} height={840} loading="lazy" className="block w-full" />
       </div>
     </div>
@@ -95,23 +94,23 @@ export default function Landing() {
   return (
     <div className="space-y-28 sm:space-y-36">
       {/* Hero */}
-      <section className="relative -mt-4 pt-2 sm:-mt-8 sm:pt-6">
-        <div className="grid-fade pointer-events-none absolute inset-x-[-10%] -top-24 h-[640px]" aria-hidden="true" />
-        <div className="pointer-events-none absolute -right-24 -top-24 size-[520px] rounded-full opacity-60 blur-3xl" aria-hidden="true" style={{ background: 'radial-gradient(closest-side, rgba(52,240,138,0.22), transparent)' }} />
+      <section className="hour -mt-4 px-5 pb-12 pt-10 sm:-mt-8 sm:px-10 sm:pb-16 sm:pt-14">
+        <img className="hour__photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Vallee-brouillard.jpg/1920px-Vallee-brouillard.jpg" alt="" width={1920} height={1254} fetchPriority="high" />
+        <div className="hour__scrim" aria-hidden="true" />
         <div className="relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="space-y-7">
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium" style={{ borderColor: 'var(--border-strong)', color: 'var(--ink-2)', background: 'rgba(52,240,138,0.06)' }}>
-                <span className="size-2 rounded-full" style={{ background: 'var(--green)', boxShadow: '0 0 8px var(--green)' }} /> Non-custodial USDC payments on Arc
+              <span className="inline-flex items-center rounded-full border px-3.5 py-1.5 text-sm font-medium hour__ink" style={{ borderColor: 'var(--color-day-muted)' }}>
+                Non-custodial USDC payments on Arc
               </span>
             </Reveal>
             <Reveal delay={0.08}>
-              <h1 className="display text-5xl leading-[1.04] sm:text-6xl xl:text-7xl">
-                Send, reward and pay with <span className="text-gradient">USDC on Arc</span>
+              <h1 className="display hour__ink text-5xl leading-[1.04] sm:text-6xl xl:text-7xl">
+                Send, reward and pay with USDC on Arc
               </h1>
             </Reveal>
             <Reveal delay={0.16}>
-              <p className="max-w-xl text-base sm:text-lg" style={{ color: 'var(--muted)' }}>
+              <p className="hour__ink-muted max-w-xl text-base sm:text-lg">
                 Fund a campaign once and let the smart contract decide who can claim what, and when. Pay a team, reward a community or hand out USDC with a link, a code or a QR.
               </p>
             </Reveal>
@@ -123,9 +122,9 @@ export default function Landing() {
               </div>
             </Reveal>
             <Reveal delay={0.32}>
-              <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm" style={{ color: 'var(--muted)' }}>
+              <ul className="hour__ink-muted flex flex-wrap gap-x-5 gap-y-2 text-sm">
                 {['No custody', 'Funds held by the contract', 'Refund after expiry', 'Public verification'].map((t) => (
-                  <li key={t} className="inline-flex items-center gap-1.5"><CheckCircle2 className="size-4" style={{ color: 'var(--green)' }} /> {t}</li>
+                  <li key={t} className="inline-flex items-center gap-1.5"><CheckCircle2 className="size-4" style={{ color: 'var(--color-accent-deep)' }} /> {t}</li>
                 ))}
               </ul>
             </Reveal>
@@ -137,7 +136,7 @@ export default function Landing() {
       </section>
 
       {/* Capabilities strip */}
-      <div className="marquee -mx-4 overflow-hidden border-y py-4" style={{ borderColor: 'var(--border)', maskImage: 'linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)', WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)' }} aria-label="What you can do with GiftFlowPay">
+      <div className="marquee -mx-4 overflow-hidden border-y py-4" style={{ borderColor: 'var(--border)', maskImage: 'linear-gradient(90deg, transparent, var(--color-shade) 12%, var(--color-shade) 88%, transparent)', WebkitMaskImage: 'linear-gradient(90deg, transparent, var(--color-shade) 12%, var(--color-shade) 88%, transparent)' }} aria-label="What you can do with GiftFlowPay">
         <div className="marquee-track">
           {[0, 1].map((copy) => (
             <ul key={copy} className="flex shrink-0 items-center" aria-hidden={copy === 1}>
@@ -176,7 +175,7 @@ export default function Landing() {
       </Reveal>
 
       {/* Use cases */}
-      <Section eyebrow="Built for" title="One platform for every way you pay people" intro="The same funded, verifiable contract sits under payroll, prizes, airdrops and gifts.">
+      <Section title="One platform for every way you pay people" intro="The same funded, verifiable contract sits under payroll, prizes, airdrops and gifts.">
         <div className="grid gap-4 sm:grid-cols-2">
           {USE_CASES.map(({ Icon, title, body, to, cta }, i) => (
             <Reveal key={title} delay={i * 0.07}>
@@ -192,13 +191,12 @@ export default function Landing() {
       </Section>
 
       {/* How it works */}
-      <Section eyebrow="How it works" title="Create once. Fund once. Distribute by rules.">
+      <Section title="Create once. Fund once. Distribute by rules.">
         <ol className="relative grid gap-4 sm:grid-cols-3">
-          <div className="pointer-events-none absolute left-[16%] right-[16%] top-[34px] hidden h-px sm:block" aria-hidden="true" style={{ background: 'linear-gradient(90deg, transparent, rgba(52,240,138,0.5), transparent)' }} />
           {STEPS.map((s, i) => (
             <Reveal key={s.n} delay={i * 0.1}>
               <li className="card relative h-full p-6">
-                <span className="flex size-10 items-center justify-center rounded-full text-sm font-bold" style={{ background: 'var(--accent)', color: 'var(--on-accent)', boxShadow: '0 0 24px rgba(52,240,138,0.4)' }}>{s.n}</span>
+                <span className="flex size-10 items-center justify-center rounded-full text-sm font-bold" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>{s.n}</span>
                 <h3 className="mt-5 text-xl font-semibold">{s.title}</h3>
                 <p className="mt-2 text-sm" style={{ color: 'var(--muted)' }}>{s.body}</p>
               </li>
@@ -208,7 +206,7 @@ export default function Landing() {
       </Section>
 
       {/* Payout modes */}
-      <Section eyebrow="Ways to pay" title="Pick how people get paid" intro="Same contract, same guarantees. Choose per campaign.">
+      <Section title="Pick how people get paid" intro="Same contract, same guarantees. Choose per campaign.">
         <Reveal>
           <div className="card overflow-hidden">
             <div className="flex flex-wrap gap-2 border-b p-3" style={{ borderColor: 'var(--border)' }} role="tablist" aria-label="Payout modes">
@@ -236,7 +234,7 @@ export default function Landing() {
       </Section>
 
       {/* Product showcase */}
-      <Section eyebrow="The product" title="Everything in one dashboard" intro="Wallet, balances, gift cards, payroll and swap, with live data from Arc.">
+      <Section title="Everything in one dashboard" intro="Wallet, balances, gift cards, payroll and swap, with live data from Arc.">
         <div className="grid items-start gap-6 lg:grid-cols-[1.25fr_0.75fr]">
           <Reveal><TiltFrame src="/landing/dashboard.webp" alt="The GiftFlowPay dashboard showing a wallet, balances and actions" /></Reveal>
           <div className="space-y-6">
@@ -255,7 +253,7 @@ export default function Landing() {
       </Section>
 
       {/* Trust */}
-      <Section eyebrow="Trust" title="Built so you do not have to trust us" intro="The rules live in the contract. The page that proves it is public.">
+      <Section title="Built so you do not have to trust us" intro="The rules live in the contract. The page that proves it is public.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TRUST.map(({ Icon, title, body }, i) => (
             <Reveal key={title} delay={i * 0.07}>
@@ -268,7 +266,7 @@ export default function Landing() {
           ))}
         </div>
         <Reveal>
-          <div className="flex flex-wrap items-center gap-3 rounded-2xl border p-5 text-sm" style={{ borderColor: 'var(--border-strong)', background: 'rgba(52,240,138,0.05)' }}>
+          <div className="flex flex-wrap items-center gap-3 rounded-2xl border p-5 text-sm" style={{ borderColor: 'var(--border-strong)', background: 'var(--tint-accent)' }}>
             <Landmark className="size-5 shrink-0" style={{ color: 'var(--green)' }} />
             <span style={{ color: 'var(--ink-2)' }}>Honest status: this is a testnet product and the contract has not had an independent audit yet. See exactly what is built and what is not.</span>
             <Link to="/about" className="ml-auto inline-flex items-center gap-1.5 font-semibold" style={{ color: 'var(--green)' }}>Read about it <ArrowRight className="size-4" /></Link>
@@ -277,7 +275,7 @@ export default function Landing() {
       </Section>
 
       {/* FAQ */}
-      <Section eyebrow="Questions" title="Things people ask first">
+      <Section title="Things people ask first">
         <Reveal>
           <div className="card divide-y" style={{ borderColor: 'var(--border)' }}>
             {FAQ.map((f) => (
@@ -295,8 +293,7 @@ export default function Landing() {
 
       {/* Final call to action */}
       <Reveal>
-        <section className="relative overflow-hidden rounded-3xl border p-8 text-center sm:p-14" style={{ borderColor: 'var(--border-strong)', background: 'linear-gradient(145deg, rgba(15,95,53,0.55), rgba(6,17,12,0.9))' }}>
-          <div className="pointer-events-none absolute left-1/2 top-0 size-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl" aria-hidden="true" style={{ background: 'radial-gradient(closest-side, rgba(52,240,138,0.35), transparent)' }} />
+        <section className="card relative overflow-hidden p-8 text-center sm:p-14">
           <div className="relative mx-auto max-w-2xl space-y-5">
             <h2 className="display text-3xl leading-tight sm:text-5xl">Ready to send your first campaign?</h2>
             <p style={{ color: 'var(--ink-2)' }}>Connect a wallet, fund a campaign in one transaction, and share the claim link. It takes a few minutes on Arc Testnet.</p>

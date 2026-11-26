@@ -28,7 +28,7 @@ function TxRow({ tx }: { tx: ApiTx }) {
       <td className="whitespace-nowrap text-xs" style={{ color: 'var(--muted)' }}>{tx.timestamp ? fmtDate(tx.timestamp) : '-'}</td>
       <td className="font-medium">{label}</td>
       <td>
-        <span className="rounded-full px-2 py-0.5 text-xs font-medium" style={{ color: tx.ok ? 'var(--green)' : 'var(--danger)', background: tx.ok ? 'var(--green-soft)' : 'rgba(255,107,129,0.14)' }}>{tx.ok ? 'Confirmed' : 'Failed'}</span>
+        <span className="rounded-full px-2 py-0.5 text-xs font-medium" style={{ color: tx.ok ? 'var(--green)' : 'var(--danger)', background: tx.ok ? 'var(--green-soft)' : 'var(--tint-danger)' }}>{tx.ok ? 'Confirmed' : 'Failed'}</span>
       </td>
       <td className="whitespace-nowrap text-right tabular-nums text-xs" style={{ color: 'var(--muted)' }}>{tx.fee > 0n ? `${trimFee(tx.fee)} USDC` : '-'}</td>
       <td className="text-right"><TxLinkIcon hash={tx.hash} /></td>
@@ -51,7 +51,7 @@ function TransferRow({ t, me }: { t: ApiTransfer; me: `0x${string}` }) {
       </td>
       <td className="tabular-nums">
         {dir === 'in' ? '+' : dir === 'out' ? '-' : ''}{fmtToken(t.value, t.token.decimals)} {t.token.symbol}
-        {!known ? <span className="ml-2 rounded-full px-1.5 py-0.5 text-[10px]" style={{ background: 'rgba(243,184,75,0.14)', color: 'var(--warn)' }}>unverified token</span> : null}
+        {!known ? <span className="ml-2 rounded-full px-1.5 py-0.5 text-[10px]" style={{ background: 'var(--tint-warn)', color: 'var(--warn)' }}>unverified token</span> : null}
       </td>
       <td className="mono text-xs">{shortAddr(other)}</td>
       <td className="text-right"><TxLinkIcon hash={t.txHash} /></td>

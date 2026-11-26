@@ -138,7 +138,7 @@ function Overview({ token, onOpenInbox }: { token: string; onOpenInbox: () => vo
                 {s.days.map((d) => (
                   <div key={d.day} className="flex h-full flex-1 items-end justify-center gap-0.5" title={`${d.day}: ${d.tickets} conversations, ${d.users} new users`}>
                     <div className="w-full max-w-3 rounded-t" style={{ height: `${(d.tickets / max) * 100}%`, minHeight: d.tickets ? 3 : 1, background: 'var(--green)' }} />
-                    <div className="w-full max-w-3 rounded-t" style={{ height: `${(d.users / max) * 100}%`, minHeight: d.users ? 3 : 1, background: 'rgba(195,213,202,0.55)' }} />
+                    <div className="w-full max-w-3 rounded-t" style={{ height: `${(d.users / max) * 100}%`, minHeight: d.users ? 3 : 1, background: 'var(--color-accent-2)' }} />
                   </div>
                 ))}
               </div>
@@ -146,7 +146,7 @@ function Overview({ token, onOpenInbox }: { token: string; onOpenInbox: () => vo
                 <span>{s.days[0]?.day} to {s.days[s.days.length - 1]?.day}</span>
                 <span className="flex items-center gap-4">
                   <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm" style={{ background: 'var(--green)' }} /> Conversations</span>
-                  <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm" style={{ background: 'rgba(195,213,202,0.55)' }} /> New users</span>
+                  <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm" style={{ background: 'var(--color-accent-2)' }} /> New users</span>
                 </span>
               </div>
               <div className="flex flex-wrap gap-x-6 gap-y-1 border-t pt-3 text-sm" style={{ borderColor: 'var(--border)' }}>
