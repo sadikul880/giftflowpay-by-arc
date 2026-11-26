@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { ArrowDownUp, ExternalLink, RefreshCw } from 'lucide-react'
 import { useAccount } from 'wagmi'
-import { parseUnits, type Address, type EIP1193Provider } from 'viem'
+import { formatUnits, parseUnits, type Address, type EIP1193Provider } from 'viem'
 import { toast } from 'sonner'
 import { Notice, PageHeader, Spinner, WalletGate } from '@/components/ui'
 import { useNow, useWallet } from '@/hooks/useFlow'
 import { useToken } from '@/hooks/useToken'
-import { kitMessage, loadKit, walletAdapter } from '@/lib/appkit'
+import { isNoRoute, kitMessage, loadKit, walletAdapter } from '@/lib/appkit'
+import { amountOk, findMaxQuotable, planParts, safeChunk } from '@/lib/swapSplit'
 import { safeHttpUrl } from '@/lib/safeUrl'
 import { fmtToken, isWrappedBitcoin, parseTokenAddress, ARC_CIRBTC, ARC_EURC, ARC_USDC } from '@/lib/tokens'
 import { ACTIVE } from '@/lib/network'
@@ -30,18 +31,6 @@ interface Reviewed {
   account: Address
 }
 
-/** A positive amount with no more decimals than the token has. */
-function amountOk(v: string, decimals: number): boolean {
-  const x = v.trim()
-  if (!/^d*.?d*$/.test(x) || x === '' || x === '.') return false
-  if ((x.split('.')[1] ?? '').length > decimals) return false
-  try {
-    return parseUnits(x, decimals) > 0n
-  } catch {
-    return false
-  }
-}
-
 export default function Swap() {
   const w = useWallet()
   const { connector } = useAccount()
@@ -56,6 +45,9 @@ export default function Swap() {
   const [busy, setBusy] = useState<'review' | 'swap'>()
   const [error, setError] = useState<string>()
   const [done, setDone] = useState<SwapResult>()
+  // A big amount that has no route as one trade, split into smaller trades that do.
+  const [split, setSplit] = useState<{ key: string; chunk: bigint; parts: bigint[] }>()
+  const [progress, setProgress] = useState<string>()
 
   const customAddress = parseTokenAddress(custom)
   const customToken = useToken(customAddress ? { address: customAddress, chainId: ACTIVE.chainId } : undefined, w.address)
@@ -93,13 +85,26 @@ export default function Swap() {
     setBusy('review')
     setError(undefined)
     setDone(undefined)
+    setSplit(undefined)
     try {
       const [kit, adapter] = await Promise.all([loadKit(), provider().then(walletAdapter)])
-      const estimate = await kit.estimateSwap({ from: { adapter, chain: 'Arc_Testnet' }, ...request })
-      setReviewed({ estimate, key, at: Math.floor(Date.now() / 1000), account: w.address })
-    } catch (e) {
-      setReviewed(undefined)
-      setError(kitMessage(e))
+      try {
+        const estimate = await kit.estimateSwap({ from: { adapter, chain: 'Arc_Testnet' }, ...request })
+        setReviewed({ estimate, key, at: Math.floor(Date.now() / 1000), account: w.address })
+      } catch (e) {
+        setReviewed(undefined)
+        const dec = a.read.decimals
+        if (!isNoRoute(e) || dec === undefined) throw e
+        // No route for this size. Find the size that does quote, and offer the amount as several trades of that size.
+        const total = parseUnits(amount.trim(), dec)
+        const quotes = (raw: bigint) =>
+          kit.estimateSwap({ from: { adapter, chain: 'Arc_Testnet' }, ...request, amountIn: formatUnits(raw, dec) }).then(() => true, () => false)
+        const max = await findMaxQuotable(total, quotes)
+        const chunk = safeChunk(max)
+        const parts = planParts(total, chunk)
+        if (parts.length < 2) throw e
+        setSplit({ key, chunk, parts })
+      }
     } finally {
       setBusy(undefined)
     }
@@ -118,6 +123,33 @@ export default function Swap() {
     } catch (e) {
       setError(kitMessage(e))
     } finally {
+      setBusy(undefined)
+    }
+  }
+
+  async function swapParts() {
+    if (!split || split.key !== key || !w.address) return
+    const dec = a.read.decimals
+    if (dec === undefined) return
+    setBusy('swap')
+    setError(undefined)
+    let finished = 0
+    try {
+      const [kit, adapter] = await Promise.all([loadKit(), provider().then(walletAdapter)])
+      let last: SwapResult | undefined
+      for (const [i, part] of split.parts.entries()) {
+        setProgress(`Trade ${i + 1} of ${split.parts.length}: confirm in your wallet`)
+        last = await kit.swap({ from: { adapter, chain: 'Arc_Testnet' }, ...request, amountIn: formatUnits(part, dec) })
+        if (last.progress.status !== 'DONE') break
+        finished += 1
+      }
+      if (last) setDone(last)
+      setSplit(undefined)
+      if (finished === split.parts.length) toast.success(`All ${finished} trades confirmed onchain`)
+    } catch (e) {
+      setError(`${kitMessage(e)} ${finished} of ${split.parts.length} trades finished; the rest were not sent.`)
+    } finally {
+      setProgress(undefined)
       setBusy(undefined)
     }
   }
@@ -193,10 +225,21 @@ export default function Swap() {
         {error ? <Notice tone="error">{error}</Notice> : null}
 
         {reviewed && !stale ? <QuoteReview r={reviewed} slippageLabel={SLIPPAGE.find((s) => s.bps === slippage)?.label ?? ''} /> : null}
+        {split && split.key === key && a.read.decimals !== undefined ? (
+          <Notice tone="warn">
+            {amount.trim()} {a.label} is too large for one {a.label} to {b.label} trade right now: the route only fills about {fmtToken(split.chunk, a.read.decimals)} {a.label} at a time. You can swap it as {split.parts.length} trades ({split.parts.map((p) => fmtToken(p, a.read.decimals ?? 6)).join(', ')} {a.label}); your wallet asks to confirm each one, and any trade that fails stops the rest.
+          </Notice>
+        ) : null}
+        {progress ? <Notice>{progress}</Notice> : null}
         {reviewed && stale ? <Notice tone="warn">This quote is out of date. Review it again to get a current price.</Notice> : null}
 
         <WalletGate connectLabel="Connect wallet to swap">
-          {reviewed && !stale ? (
+          {split && split.key === key ? (
+            <button type="button" className="btn btn-primary w-full" disabled={busy !== undefined} onClick={() => void swapParts()}>
+              {busy === 'swap' ? <Spinner /> : <ArrowDownUp className="size-4" />}
+              {busy === 'swap' ? 'Swapping…' : `Swap in ${split.parts.length} trades`}
+            </button>
+          ) : reviewed && !stale ? (
             <button type="button" className="btn btn-primary w-full" disabled={busy !== undefined} onClick={() => void swap()}>
               {busy === 'swap' ? <Spinner /> : <ArrowDownUp className="size-4" />}
               {busy === 'swap' ? 'Confirm in wallet…' : `Swap ${reviewed.estimate.amountIn} ${a.label} for about ${reviewed.estimate.estimatedOutput.amount} ${b.label}`}
