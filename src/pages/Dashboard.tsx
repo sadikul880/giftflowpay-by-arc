@@ -102,7 +102,7 @@ function RecentTransactions({ owner }: { owner: string }) {
                 <tr key={t.hash}>
                   <td className="font-medium">{labelTx(t).label}</td>
                   <td className="whitespace-nowrap text-xs" style={{ color: 'var(--muted)' }}>{t.timestamp ? new Date(t.timestamp * 1000).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '-'}</td>
-                  <td><span className="rounded-full px-2 py-0.5 text-xs font-medium" style={{ color: t.ok ? 'var(--green)' : 'var(--danger)', background: t.ok ? 'var(--green-soft)' : 'var(--tint-danger)' }}>{t.ok ? 'Confirmed' : 'Failed'}</span></td>
+                  <td><span className="rounded-full px-2 py-0.5 text-xs font-medium" style={{ color: t.ok ? 'var(--green)' : 'var(--danger)', background: t.ok ? 'var(--green-soft)' : 'rgba(255,107,129,0.14)' }}>{t.ok ? 'Confirmed' : 'Failed'}</span></td>
                   <td className="text-right"><a href={buildTxExplorerUrl(ACTIVE.chainId, t.hash)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs underline underline-offset-2" style={{ color: 'var(--green)' }}>{shortAddr(t.hash)} <ExternalLink className="size-3" /></a></td>
                 </tr>
               ))}
@@ -222,12 +222,12 @@ export default function Dashboard() {
           <div className="flex h-3 w-full overflow-hidden rounded-full" style={{ background: 'var(--surface-muted)' }} role="img" aria-label="Claimed, refunded and still held">
             <div style={{ width: `${pct(totals.distributed)}%`, background: 'var(--green)' }} />
             <div style={{ width: `${pct(totals.refunded)}%`, background: 'var(--warn)' }} />
-            <div style={{ width: `${pct(totals.unclaimed)}%`, background: 'var(--tint-accent)' }} />
+            <div style={{ width: `${pct(totals.unclaimed)}%`, background: 'rgba(52,240,138,0.28)' }} />
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs tabular-nums" style={{ color: 'var(--muted)' }}>
             <span><span className="mr-1.5 inline-block size-2 rounded-full" style={{ background: 'var(--green)' }} />Claimed ${fmtUsd(totals.distributed)}</span>
             <span><span className="mr-1.5 inline-block size-2 rounded-full" style={{ background: 'var(--warn)' }} />Refunded ${fmtUsd(totals.refunded)}</span>
-            <span><span className="mr-1.5 inline-block size-2 rounded-full" style={{ background: 'var(--color-accent)' }} />Held in the contract ${fmtUsd(totals.unclaimed)}</span>
+            <span><span className="mr-1.5 inline-block size-2 rounded-full" style={{ background: 'rgba(52,240,138,0.4)' }} />Held in the contract ${fmtUsd(totals.unclaimed)}</span>
           </div>
         </section>
       ) : null}

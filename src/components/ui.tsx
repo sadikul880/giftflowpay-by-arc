@@ -9,11 +9,11 @@ import type { CampaignState } from '@/lib/flow'
 import { useWallet } from '@/hooks/useFlow'
 
 const STATE_STYLE: Record<CampaignState, { label: string; color: string; bg: string }> = {
-  scheduled: { label: 'Scheduled', color: 'var(--muted)', bg: 'var(--tint-muted)' },
-  active: { label: 'Active', color: 'var(--color-accent)', bg: 'var(--tint-accent)' },
-  completed: { label: 'Completed', color: 'var(--ink)', bg: 'var(--tint-muted)' },
-  expired: { label: 'Expired', color: 'var(--color-accent-2)', bg: 'var(--tint-warn)' },
-  cancelled: { label: 'Cancelled', color: 'var(--color-error)', bg: 'var(--tint-danger)' },
+  scheduled: { label: 'Scheduled', color: '#9fb4a8', bg: 'rgba(159,180,168,0.14)' },
+  active: { label: 'Active', color: '#34f08a', bg: 'rgba(52,240,138,0.14)' },
+  completed: { label: 'Completed', color: '#eaf4ee', bg: 'rgba(234,244,238,0.1)' },
+  expired: { label: 'Expired', color: '#f3b84b', bg: 'rgba(243,184,75,0.14)' },
+  cancelled: { label: 'Cancelled', color: '#ff6b81', bg: 'rgba(255,107,129,0.14)' },
 }
 
 export function StateBadge({ state }: { state: CampaignState }) {
@@ -26,7 +26,7 @@ export function StateBadge({ state }: { state: CampaignState }) {
 }
 
 export function Pill({ children, tone = 'neutral' }: { children: ReactNode; tone?: 'neutral' | 'green' | 'warn' }) {
-  const c = tone === 'green' ? ['var(--color-accent)', 'var(--tint-accent)'] : tone === 'warn' ? ['var(--color-accent-2)', 'var(--tint-warn)'] : ['var(--ink-2)', 'var(--tint-muted)']
+  const c = tone === 'green' ? ['#34f08a', 'rgba(52,240,138,0.13)'] : tone === 'warn' ? ['#f3b84b', 'rgba(243,184,75,0.14)'] : ['#c3d5ca', 'rgba(195,213,202,0.1)']
   return (
     <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium" style={{ color: c[0], background: c[1] }}>
       {children}

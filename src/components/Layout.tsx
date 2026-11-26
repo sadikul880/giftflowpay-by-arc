@@ -89,14 +89,14 @@ function NetworkBanner() {
   const w = useWallet()
   if (!ACTIVE.contract) {
     return (
-      <div className="px-4 py-2 text-center text-sm" style={{ background: 'var(--tint-danger)', color: 'var(--danger)' }}>
+      <div className="px-4 py-2 text-center text-sm" style={{ background: 'rgba(255,107,129,0.12)', color: 'var(--danger)' }}>
         The GiftFlowPay contract address is not configured for {ACTIVE.label}.
       </div>
     )
   }
   if (!w.wrongChain) return null
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3 px-4 py-2 text-sm" style={{ background: 'var(--tint-warn)', color: 'var(--warn)' }}>
+    <div className="flex flex-wrap items-center justify-center gap-3 px-4 py-2 text-sm" style={{ background: 'rgba(243,184,75,0.14)', color: 'var(--warn)' }}>
       <span className="inline-flex items-center gap-1.5">
         <TriangleAlert className="size-4" /> Your wallet is on a different network.
       </span>
@@ -186,7 +186,7 @@ export function PublicLayout() {
       <ScrollTop />
       <CursorFx />
       <NetworkBanner />
-      <header className="sticky top-0 z-30 border-b backdrop-blur-xl" style={{ borderColor: 'var(--border)', background: 'var(--bar)' }}>
+      <header className="sticky top-0 z-30 border-b backdrop-blur" style={{ borderColor: 'var(--border)', background: 'rgba(5,10,8,0.82)' }}>
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <Brand />
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
@@ -273,7 +273,7 @@ export function AppLayout() {
   return (
     <div className="min-h-dvh lg:pl-64">
       <ScrollTop />
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 overflow-y-auto border-r p-4 lg:block" style={{ borderColor: 'var(--border)', background: 'var(--bar)' }}>
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 overflow-y-auto border-r p-4 lg:block" style={{ borderColor: 'var(--border)', background: 'rgba(5,10,8,0.7)' }}>
         <SidebarContent />
       </aside>
 
@@ -291,7 +291,7 @@ export function AppLayout() {
 
       <div className="flex min-h-dvh flex-col">
         <NetworkBanner />
-        <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b px-4 py-3 backdrop-blur-xl" style={{ borderColor: 'var(--border)', background: 'var(--bar)' }}>
+        <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b px-4 py-3 backdrop-blur" style={{ borderColor: 'var(--border)', background: 'rgba(5,10,8,0.82)' }}>
           <div className="flex items-center gap-2 lg:hidden">
             <button type="button" className="btn btn-secondary !min-h-10 !px-2.5" aria-label="Open menu" onClick={() => setOpen(true)}>
               <Menu className="size-5" />

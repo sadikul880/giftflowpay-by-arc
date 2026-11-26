@@ -31,5 +31,5 @@ export default function Hero3D() {
   }, [fallback])
 
   if (fallback) return <HeroCard />
-  return <div ref={host} className="card relative mx-auto aspect-[1.08/1] w-full max-w-[640px] sm:aspect-[1.2/1]" role="img" aria-label="A 3D GiftFlowPay card with USDC coins" />
+  return <div ref={host} className="relative mx-auto aspect-[1.08/1] w-full max-w-[640px] sm:aspect-[1.2/1]" role="img" aria-label="A 3D GiftFlowPay card with USDC coins" />
 }

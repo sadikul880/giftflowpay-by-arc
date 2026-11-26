@@ -33,7 +33,7 @@ export function SocialLinks({ size = 'md' }: { size?: 'sm' | 'md' }) {
           rel="noopener noreferrer"
           aria-label={so.label}
           title={so.label}
-          className={`inline-flex ${box} items-center justify-center rounded-full border transition-colors hover:border-[var(--green)] hover:text-[var(--green)]`}
+          className={`inline-flex ${box} items-center justify-center rounded-full border transition-all hover:-translate-y-0.5 hover:border-[var(--green)] hover:text-[var(--green)] hover:shadow-[0_0_18px_rgba(52,240,138,0.35)]`}
           style={{ borderColor: 'var(--border-strong)', color: 'var(--ink-2)' }}
         >
           <svg viewBox="0 0 24 24" className={icon} fill="currentColor" aria-hidden="true"><path d={so.path} /></svg>

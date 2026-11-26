@@ -11,9 +11,9 @@ export interface HeroSceneHandle {
   dispose(): void
 }
 
-const EMERALD = '#a9b4f5'
-const DEEP = '#2f3675'
-const INK = '#14161d'
+const EMERALD = '#34f08a'
+const DEEP = '#0f5f35'
+const INK = '#06110c'
 
 function roundedRect(w: number, h: number, r: number): THREE.Shape {
   const x = -w / 2
@@ -33,7 +33,7 @@ function roundedRect(w: number, h: number, r: number): THREE.Shape {
 
 function paintCard(ctx: CanvasRenderingContext2D, w: number, h: number, logo?: HTMLImageElement) {
   const bg = ctx.createLinearGradient(0, 0, w, h)
-  bg.addColorStop(0, '#3b4592')
+  bg.addColorStop(0, '#13763f')
   bg.addColorStop(0.45, DEEP)
   bg.addColorStop(1, INK)
   ctx.fillStyle = bg
@@ -41,11 +41,11 @@ function paintCard(ctx: CanvasRenderingContext2D, w: number, h: number, logo?: H
 
   // Soft light in the top corner and faint concentric arcs, like a printed card.
   const glow = ctx.createRadialGradient(w * 0.86, h * 0.1, 10, w * 0.86, h * 0.1, w * 0.7)
-  glow.addColorStop(0, 'rgba(169,180,245,0.5)')
-  glow.addColorStop(1, 'rgba(169,180,245,0)')
+  glow.addColorStop(0, 'rgba(52,240,138,0.5)')
+  glow.addColorStop(1, 'rgba(52,240,138,0)')
   ctx.fillStyle = glow
   ctx.fillRect(0, 0, w, h)
-  ctx.strokeStyle = 'rgba(169,180,245,0.14)'
+  ctx.strokeStyle = 'rgba(52,240,138,0.14)'
   ctx.lineWidth = 2
   for (let i = 1; i <= 6; i++) {
     ctx.beginPath()
@@ -62,7 +62,7 @@ function paintCard(ctx: CanvasRenderingContext2D, w: number, h: number, logo?: H
     ctx.drawImage(logo, pad, pad, 68, 68)
     ctx.restore()
   }
-  ctx.fillStyle = '#f4f1ec'
+  ctx.fillStyle = '#eaf4ee'
   ctx.font = "600 46px 'DM Sans', system-ui, sans-serif"
   ctx.textBaseline = 'middle'
   ctx.fillText('GiftFlowPay', pad + 90, pad + 34)
@@ -73,13 +73,13 @@ function paintCard(ctx: CanvasRenderingContext2D, w: number, h: number, logo?: H
   ctx.fillText('USDC on Arc', w - pad, pad + 34)
   ctx.textAlign = 'left'
 
-  ctx.fillStyle = '#f4f1ec'
+  ctx.fillStyle = '#eaf4ee'
   ctx.font = "600 78px 'DM Sans', system-ui, sans-serif"
   ctx.textBaseline = 'alphabetic'
   ctx.fillText('Send. Reward.', pad, h - 178)
   ctx.fillStyle = EMERALD
   ctx.fillText('Pay.', pad, h - 94)
-  ctx.fillStyle = 'rgba(244,241,236,0.72)'
+  ctx.fillStyle = 'rgba(234,244,238,0.72)'
   ctx.font = "400 26px 'DM Sans', system-ui, sans-serif"
   ctx.fillText('Create once. Fund once. Distribute by rules.', pad, h - 44)
 }
@@ -111,9 +111,9 @@ function coinTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('2D canvas unavailable')
   const g = ctx.createRadialGradient(s * 0.35, s * 0.3, 10, s / 2, s / 2, s / 2)
-  g.addColorStop(0, '#cbd2fb')
-  g.addColorStop(0.55, '#8e9cef')
-  g.addColorStop(1, '#3b4592')
+  g.addColorStop(0, '#7dffb4')
+  g.addColorStop(0.55, '#22c870')
+  g.addColorStop(1, '#0d6b3b')
   ctx.fillStyle = g
   ctx.fillRect(0, 0, s, s)
   ctx.strokeStyle = 'rgba(255,255,255,0.55)'
@@ -121,7 +121,7 @@ function coinTexture(): THREE.CanvasTexture {
   ctx.beginPath()
   ctx.arc(s / 2, s / 2, s * 0.42, 0, Math.PI * 2)
   ctx.stroke()
-  ctx.fillStyle = 'rgba(20,24,50,0.92)'
+  ctx.fillStyle = 'rgba(3,40,22,0.92)'
   ctx.font = "700 150px 'DM Sans', system-ui, sans-serif"
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
@@ -139,9 +139,9 @@ function glowTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('2D canvas unavailable')
   const g = ctx.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2)
-  g.addColorStop(0, 'rgba(169,180,245,0.55)')
-  g.addColorStop(0.5, 'rgba(169,180,245,0.14)')
-  g.addColorStop(1, 'rgba(169,180,245,0)')
+  g.addColorStop(0, 'rgba(52,240,138,0.55)')
+  g.addColorStop(0.5, 'rgba(52,240,138,0.14)')
+  g.addColorStop(1, 'rgba(52,240,138,0)')
   ctx.fillStyle = g
   ctx.fillRect(0, 0, s, s)
   const t = new THREE.CanvasTexture(canvas)
@@ -178,13 +178,13 @@ export function createHeroScene(host: HTMLElement, opts: { reducedMotion: boolea
   scene.environment = envTexture
   scene.environmentIntensity = 0.85
 
-  const key = new THREE.DirectionalLight(0xd5dbfc, 2.2)
+  const key = new THREE.DirectionalLight(0x9dffc8, 2.2)
   key.position.set(4, 5, 6)
   scene.add(key)
-  const rim = new THREE.DirectionalLight(0xa9b4f5, 1.6)
+  const rim = new THREE.DirectionalLight(0x34f08a, 1.6)
   rim.position.set(-5, -2, -3)
   scene.add(rim)
-  scene.add(new THREE.AmbientLight(0x5a6393, 0.35))
+  scene.add(new THREE.AmbientLight(0x4c8a69, 0.35))
 
   const rig = new THREE.Group()
   scene.add(rig)
@@ -194,7 +194,7 @@ export function createHeroScene(host: HTMLElement, opts: { reducedMotion: boolea
   const H = 2.75
   const body = new THREE.ExtrudeGeometry(roundedRect(W, H, 0.24), { depth: 0.08, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 4, curveSegments: 28 })
   body.center()
-  const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0x1c2040, metalness: 0.7, roughness: 0.26, clearcoat: 1, clearcoatRoughness: 0.12 })
+  const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0x0b3b24, metalness: 0.7, roughness: 0.26, clearcoat: 1, clearcoatRoughness: 0.12 })
   const card = new THREE.Mesh(body, bodyMat)
   rig.add(card)
 
@@ -214,7 +214,7 @@ export function createHeroScene(host: HTMLElement, opts: { reducedMotion: boolea
   // USDC coins in orbit.
   const coinTex = coinTexture()
   const coinGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.07, 56)
-  const edge = new THREE.MeshPhysicalMaterial({ color: 0x8e9cef, metalness: 0.9, roughness: 0.22, clearcoat: 0.6 })
+  const edge = new THREE.MeshPhysicalMaterial({ color: 0x1fb867, metalness: 0.9, roughness: 0.22, clearcoat: 0.6 })
   const faceCoin = new THREE.MeshPhysicalMaterial({ map: coinTex, metalness: 0.55, roughness: 0.3, clearcoat: 0.8 })
   const coins: Coin[] = []
   const specs = [
@@ -245,7 +245,7 @@ export function createHeroScene(host: HTMLElement, opts: { reducedMotion: boolea
   }
   const sparkGeo = new THREE.BufferGeometry()
   sparkGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-  const sparkMat = new THREE.PointsMaterial({ color: 0xcbd2fb, size: 0.045, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true })
+  const sparkMat = new THREE.PointsMaterial({ color: 0x7dffb4, size: 0.045, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true })
   const sparks = new THREE.Points(sparkGeo, sparkMat)
   scene.add(sparks)
 
